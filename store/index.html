@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Antigravity Forge Store — Direct Base Mainnet USDC digital engineering kits, production MCP servers, DeFi security suites, and playable HTML5 arcade source kits. 0% platform fee, client-side AES-256-GCM cryptographic unlock.">
+  <meta name="theme-color" content="#070B14">
+  <title>Antigravity Forge — Indie Games, Apify Data Actors &amp; Production Dev Kits</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1220'/%3E%3Cpath d='M36 8L14 36h16l-4 20 24-28H34l2-20z' fill='%2310B981'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+            <rect width="32" height="32" rx="8" fill="#0F172A" stroke="#10B981" stroke-width="1.5"/>
+            <path d="M18 5L8 18h8l-2 9 10-13h-8l2-9z" fill="#34D399"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Antigravity Forge</strong>
+          <small>Zero-Fee Base USDC Vault</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#catalog">Catalog</a>
+        <a href="#bundle">All-Access Bundle</a>
+        <a href="#how-it-works">Verification</a>
+        <a href="../games/aether-core/" class="nav-accent">Play Arcade</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="walletHeaderBtn" type="button" class="btn btn-outline btn-sm">
+          <span class="status-dot" id="walletStatusDot"></span>
+          <span id="walletHeaderLabel">Connect Base Wallet</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero & Featured Arcade Banner -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-row">
+            <span class="pill pill-emerald">Base Mainnet USDC · 0% Fee</span>
+            <span class="pill pill-cyan">AES-256-GCM Client Decrypt</span>
+          </div>
+          <h1>Indie Games, Apify Data Actors &amp; Production Dev Kits</h1>
+          <p class="hero-lead">
+            Cryptographically sealed engineering toolkits, MCP servers, DeFi audit harnesses, and playable HTML5 game source kits.
+            Inspect real file trees &amp; code excerpts upfront, settle directly in Base USDC, and decrypt your <code>.zip</code> natively inside your browser.
+          </p>
+
+          <div class="hero-metrics" id="heroMetrics">
+            <div class="metric-card">
+              <span class="metric-value" id="metricKitCount">--</span>
+              <span class="metric-label">Verified Kits</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-value">0%</span>
+              <span class="metric-label">Platform Fee</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-value">AES-256</span>
+              <span class="metric-label">GCM WebCrypto</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-value">SHA-256</span>
+              <span class="metric-label">Hash Verified</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Game Banner -->
+        <aside class="featured-arcade-card" aria-label="Featured playable game">
+          <div class="arcade-visual" aria-hidden="true">
+            <svg viewBox="0 0 360 170" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <radialGradient id="coreGlow" cx="50%" cy="50%" r="55%">
+                  <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55"/>
+                  <stop offset="50%" stop-color="#10B981" stop-opacity="0.18"/>
+                  <stop offset="100%" stop-color="#070B14" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="360" height="170" fill="#081020"/>
+              <circle cx="180" cy="85" r="78" fill="url(#coreGlow)"/>
+              <circle cx="180" cy="85" r="56" fill="none" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4"/>
+              <circle cx="180" cy="85" r="34" fill="none" stroke="#0EA5E9" stroke-width="1.2" stroke-opacity="0.65"/>
+              <polygon points="180,62 198,85 180,108 162,85" fill="#10B981" fill-opacity="0.22" stroke="#34D399" stroke-width="1.8"/>
+              <circle cx="180" cy="85" r="6" fill="#38BDF8"/>
+              <circle cx="236" cy="85" r="4.5" fill="#34D399"/>
+              <circle cx="124" cy="85" r="4.5" fill="#34D399"/>
+              <circle cx="212" cy="48" r="3.5" fill="#F59E0B"/>
+              <circle cx="145" cy="122" r="3.5" fill="#F43F5E"/>
+              <circle cx="268" cy="40" r="2" fill="#94A3B8"/>
+              <circle cx="72" cy="130" r="2" fill="#94A3B8"/>
+              <circle cx="305" cy="118" r="2.5" fill="#38BDF8"/>
+            </svg>
+            <span class="arcade-badge">LIVE PLAYABLE · 60FPS · &lt;100 KB</span>
+          </div>
+
+          <div class="arcade-body">
+            <h2>Aether Core: Orbital Survivor</h2>
+            <p>
+              Zero-dependency HTML5 Canvas 2D orbital roguelite with 18 modules, 3 telegraphed bosses, WebAudio synth &amp; pre-wired CrazyGames v3 / Telegram Mini App bridges.
+            </p>
+            <div class="arcade-actions">
+              <a href="../games/aether-core/" class="btn btn-primary">
+                Play Free in Browser &rarr;
+              </a>
+              <button type="button" class="btn btn-emerald" id="featuredBuyGameBtn" data-sku="aether-core-html5-roguelite-starter-kit">
+                Commercial Source Kit ($19 USDC)
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="featuredInspectGameBtn" data-sku="aether-core-html5-roguelite-starter-kit">
+                Inspect Game Source Tree
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Live Ecosystem Strip -->
+    <section class="ecosystem-strip" aria-label="Live Antigravity Forge Ecosystem">
+      <div class="container ecosystem-grid">
+        <a href="https://apify.com/antigravity_forge" target="_blank" rel="noopener noreferrer" class="eco-card">
+          <div class="eco-head">
+            <span class="eco-tag eco-cyan">Apify Store</span>
+            <span class="eco-arrow">&nearr;</span>
+          </div>
+          <strong>apify.com/antigravity_forge</strong>
+          <span>Production web intelligence &amp; structured extraction actors.</span>
+        </a>
+
+        <a href="https://antigravity-x402-mcp-gateway.vercel.app" target="_blank" rel="noopener noreferrer" class="eco-card">
+          <div class="eco-head">
+            <span class="eco-tag eco-emerald">Live x402 APIs</span>
+            <span class="eco-arrow">&nearr;</span>
+          </div>
+          <strong>antigravity-x402-mcp-gateway.vercel.app</strong>
+          <span>24 deterministic Base/Polygon USDC &amp; Streamable-HTTP MCP APIs.</span>
+        </a>
+
+        <div class="eco-card eco-treasury">
+          <div class="eco-head">
+            <span class="eco-tag eco-slate">Receive-Only Base Treasury</span>
+            <button type="button" class="copy-chip" id="copyTreasuryBannerBtn" title="Copy Base USDC address">Copy</button>
+          </div>
+          <a href="https://basescan.org/address/0xd16446a568F46bCa1504422062f23767d8fA58d9" target="_blank" rel="noopener noreferrer" class="mono-link">
+            0xd16446a568F46bCa1504422062f23767d8fA58d9
+          </a>
+          <span>Base Mainnet (Chain 8453) · Verified on-chain USDC settlement.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Filter & Product Grid -->
+    <section id="catalog" class="catalog-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Encrypted Digital Kit Vault</h2>
+            <p class="muted">Every archive is sealed with a unique AES-256-GCM key and verified byte-for-byte via SHA-256 upon unlock.</p>
+          </div>
+          <div class="search-wrap">
+            <input type="search" id="catalogSearch" class="search-input" placeholder="Search kits, stacks, or file names..." aria-label="Search digital kits">
+          </div>
+        </div>
+
+        <div class="filter-bar" id="categoryFilterBar" role="tablist" aria-label="Filter products by category"></div>
+
+        <div id="catalogStatusBanner" class="status-banner hidden" role="status"></div>
+
+        <div id="productGrid" class="product-grid" aria-live="polite">
+          <div class="loading-state">Loading encrypted catalog metadata...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All-Access Vault Bundle Banner -->
+    <section id="bundle" class="bundle-section">
+      <div class="container">
+        <div id="bundleCard" class="bundle-card hidden">
+          <div class="bundle-info">
+            <span class="pill pill-emerald" id="bundleBadge">Full Vault Bundle</span>
+            <h2 id="bundleTitle">Antigravity Forge All-Access Vault</h2>
+            <p id="bundleTagline" class="muted"></p>
+            <div class="bundle-meta-row" id="bundleMetaRow"></div>
+          </div>
+          <div class="bundle-cta">
+            <div class="bundle-pricing">
+              <span class="price-strike" id="bundleStrikePrice">$371</span>
+              <span class="price-main" id="bundleMainPrice">$199</span>
+              <span class="price-unit">USDC</span>
+            </div>
+            <div class="bundle-buttons">
+              <button type="button" class="btn btn-emerald" id="bundleBuyBtn">Buy Full Vault (0% Fee)</button>
+              <button type="button" class="btn btn-outline" id="bundleInspectBtn">Inspect Manifest</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cryptographic Trust & Verification Architecture -->
+    <section id="how-it-works" class="verify-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Zero-Custody Cryptographic Fulfillment</h2>
+            <p class="muted">No account registration, no middleman fees, and zero decryption keys stored on static CDN edge nodes.</p>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Inspect Real Source Upfront</h3>
+            <p>Browse exact uncompressed sizes, complete file manifests, SHA-256 digests, and sanitized source excerpts straight from <code>catalog.json</code>.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>Pay Base USDC Direct (0% Fee)</h3>
+            <p>Send exact USDC on Base Mainnet (Chain ID <code>8453</code>) via one-click MetaMask / Coinbase Wallet or any Base wallet to the public receive-only treasury.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>On-Chain Receipt Proof</h3>
+            <p><code>POST /v1/store/unlock</code> verifies your Base RPC receipt (<code>status == 0x1</code>, official USDC contract, exact integer micro-USDC sum) and returns the SKU key.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">04</span>
+            <h3>In-Browser WebCrypto Decrypt</h3>
+            <p>Your browser downloads <code>vault/&lt;sku&gt;.zip.enc</code>, decrypts locally via <code>crypto.subtle.decrypt("AES-GCM")</code>, validates SHA-256, and saves the original <code>.zip</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Antigravity Forge Store</strong>
+        <p class="muted small">Direct Base Mainnet USDC Storefront · Static AES-256-GCM Vault · Zero Private Keys on Frontend</p>
+      </div>
+      <div class="footer-links">
+        <a href="../games/aether-core/">Aether Core Arcade</a>
+        <a href="https://apify.com/antigravity_forge" target="_blank" rel="noopener noreferrer">Apify Actors</a>
+        <a href="https://antigravity-x402-mcp-gateway.vercel.app" target="_blank" rel="noopener noreferrer">x402 API Gateway</a>
+        <a href="https://basescan.org/address/0xd16446a568F46bCa1504422062f23767d8fA58d9" target="_blank" rel="noopener noreferrer">BaseScan Treasury</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Inspect Files & Code Modal -->
+  <div id="inspectModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="inspectModalTitle">
+    <div class="modal-panel modal-lg">
+      <div class="modal-header">
+        <div>
+          <span class="pill pill-cyan" id="inspectCategoryPill">Kit Inspection</span>
+          <h3 id="inspectModalTitle">Product Title</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="inspectModal" aria-label="Close inspection modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="inspect-summary-grid" id="inspectSummaryGrid"></div>
+
+        <div class="inspect-block">
+          <div class="inspect-block-head">
+            <h4>Verified Archive File Tree</h4>
+            <span class="mono small muted" id="inspectFilenameLabel"></span>
+          </div>
+          <ul id="inspectFileTree" class="file-tree"></ul>
+        </div>
+
+        <div class="inspect-block">
+          <div class="inspect-block-head">
+            <h4>Sanitized Source Preview</h4>
+            <span class="mono small muted" id="inspectPreviewSource"></span>
+          </div>
+          <pre class="code-preview"><code id="inspectPreviewCode"></code></pre>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="mono small muted" id="inspectShaLabel"></div>
+        <div class="modal-footer-actions">
+          <button type="button" class="btn btn-outline" data-close-modal="inspectModal">Close</button>
+          <button type="button" class="btn btn-emerald" id="inspectBuyBtn">Buy with Base USDC (0% Fee)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout & Cryptographic Unlock Modal -->
+  <div id="checkoutModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span class="pill pill-emerald">Direct Base USDC · 0% Fee</span>
+          <h3 id="checkoutModalTitle">Unlock Kit</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="checkoutModal" aria-label="Close checkout modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="checkout-item-summary">
+          <div>
+            <strong id="checkoutProductTitle">Product</strong>
+            <div class="small muted mono" id="checkoutProductMeta"></div>
+          </div>
+          <div class="checkout-price-box">
+            <span id="checkoutPriceUsd">$19</span>
+            <small>USDC</small>
+          </div>
+        </div>
+
+        <!-- 3-Step Progress Indicator -->
+        <ol class="checkout-steps" id="checkoutSteps">
+          <li id="stepSend" class="active"><span>1</span> Send Base USDC</li>
+          <li id="stepVerify"><span>2</span> Verify Receipt</li>
+          <li id="stepDecrypt"><span>3</span> Decrypt .zip</li>
+        </ol>
+
+        <!-- Mode Switcher -->
+        <div class="mode-tabs" role="tablist">
+          <button type="button" class="mode-tab active" id="tabWalletBtn" role="tab" aria-selected="true">One-Click Wallet (MetaMask / Coinbase)</button>
+          <button type="button" class="mode-tab" id="tabManualBtn" role="tab" aria-selected="false">Manual Transfer / Existing TxHash</button>
+        </div>
+
+        <!-- Wallet Mode Panel -->
+        <div id="panelWallet" class="mode-panel">
+          <p class="small muted">
+            Automatically switches your wallet to <strong>Base Mainnet (Chain ID 8453)</strong>, encodes an exact ERC-20 USDC <code>transfer()</code> to our public receive-only treasury, and immediately unlocks your encrypted archive.
+          </p>
+          <div class="kv-box">
+            <div class="kv-row"><span>Network</span><strong class="mono">Base Mainnet (0x2105)</strong></div>
+            <div class="kv-row"><span>USDC Contract</span><strong class="mono small">0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</strong></div>
+            <div class="kv-row"><span>Treasury</span><strong class="mono small">0xd16446a568F46bCa1504422062f23767d8fA58d9</strong></div>
+            <div class="kv-row"><span>Exact Amount</span><strong class="mono" id="walletExactAmount">19.000000 USDC</strong></div>
+          </div>
+          <button type="button" class="btn btn-emerald btn-block" id="payWithWalletBtn">
+            Pay with MetaMask / Coinbase Wallet
+          </button>
+        </div>
+
+        <!-- Manual Mode Panel -->
+        <div id="panelManual" class="mode-panel hidden">
+          <p class="small muted">
+            Send the exact Base Mainnet USDC amount from any wallet or exchange supporting Base USDC withdrawals, then paste your confirmed transaction hash below.
+          </p>
+          <div class="kv-box">
+            <div class="kv-row">
+              <span>Treasury (Base)</span>
+              <div class="copy-inline">
+                <code id="manualTreasuryAddr">0xd16446a568F46bCa1504422062f23767d8fA58d9</code>
+                <button type="button" class="copy-chip" id="copyManualAddrBtn">Copy</button>
+              </div>
+            </div>
+            <div class="kv-row">
+              <span>Exact USDC Amount</span>
+              <div class="copy-inline">
+                <strong class="mono" id="manualExactAmount">19.00 USDC</strong>
+                <button type="button" class="copy-chip" id="copyManualAmtBtn">Copy</button>
+              </div>
+            </div>
+            <div class="kv-row">
+              <span>Micro-USDC (atomic)</span>
+              <code id="manualAtomicAmount">19000000</code>
+            </div>
+          </div>
+        </div>
+
+        <!-- Receipt Verification & Decryption Input -->
+        <div class="verify-form">
+          <label for="txHashInput" class="input-label">Base Mainnet Transaction Hash (<code>0x...</code>)</label>
+          <div class="tx-input-row">
+            <input type="text" id="txHashInput" class="text-input mono" placeholder="0x64-hex-character-base-mainnet-tx-hash" autocomplete="off" spellcheck="false">
+            <button type="button" class="btn btn-primary" id="verifyUnlockBtn">Verify &amp; Decrypt</button>
+          </div>
+        </div>
+
+        <!-- Status & Result Log -->
+        <div id="checkoutStatus" class="checkout-status hidden" role="status" aria-live="polite"></div>
+
+        <!-- Post-Decrypt Success Panel -->
+        <div id="decryptSuccessBox" class="decrypt-success hidden">
+          <div class="success-head">
+            <strong>AES-256-GCM Decrypted &amp; SHA-256 Verified</strong>
+            <span class="pill pill-emerald" id="verifiedUsdcPill">Verified</span>
+          </div>
+          <p class="small mono muted" id="decryptedReceiptMeta"></p>
+          <button type="button" class="btn btn-emerald btn-block" id="downloadAgainBtn">Download Decrypted .zip Again</button>
+        </div>
+
+        <!-- Advanced API Endpoint Configuration -->
+        <details class="advanced-api">
+          <summary>Advanced: Unlock Verifier API Endpoint</summary>
+          <div class="advanced-body">
+            <label for="apiBaseInput" class="input-label small">Verifier API Base URL</label>
+            <div class="tx-input-row">
+              <input type="url" id="apiBaseInput" class="text-input mono small" placeholder="https://antigravity-x402-mcp-gateway.vercel.app">
+              <button type="button" class="btn btn-outline btn-sm" id="saveApiBaseBtn">Apply</button>
+            </div>
+            <p class="small muted">Defaults to production gateway. Override via <code>?api=http://127.0.0.1:8000</code> for local verification.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./store.js"></script>
+</body>
+</html>
