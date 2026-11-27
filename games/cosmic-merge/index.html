@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en" data-platform="standalone">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b1f" />
+  <title>Cosmic Drop: Orbital Merge</title>
+  <!-- PLATFORM_SDK_SLOT -->
+  <style>
+    :root {
+      --bg-a: #06091a;
+      --bg-b: #140b2e;
+      --panel: rgba(12, 18, 44, 0.84);
+      --panel-soft: rgba(17, 26, 58, 0.68);
+      --border: rgba(94, 234, 255, 0.28);
+      --cyan: #38e8ff;
+      --gold: #fde047;
+      --pink: #f472b6;
+      --emerald: #34f5a8;
+      --danger: #ff4d6d;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background: radial-gradient(circle at 20% 10%, #1d1445 0%, var(--bg-a) 55%, #040612 100%);
+      color: var(--text);
+      font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+    }
+
+    .hidden { display: none !important; }
+
+    /* === RESPONSIVE APP SHELL (Portrait 390x844 & Desktop 1280x720 zero overflow) === */
+    #app-shell {
+      width: 100%;
+      height: 100dvh;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: auto minmax(0, 1fr) auto auto;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    .glass-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 28px rgba(3, 6, 20, 0.48);
+    }
+
+    /* === TOP HEADER (Mobile Portrait) / LEFT SIDEBAR TOP (Desktop) === */
+    #top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+    }
+
+    .score-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .stat-pill {
+      display: flex;
+      flex-direction: column;
+      min-width: 66px;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-size: 19px;
+      font-weight: 900;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+    }
+
+    .stat-value.gold { color: var(--gold); }
+
+    .next-inline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 3px 8px 3px 9px;
+    }
+
+    .next-inline span {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      color: var(--cyan);
+    }
+
+    .icon-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 48, 0.85);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:active { transform: scale(0.94); }
+    .icon-btn:hover { border-color: var(--cyan); }
+
+    /* === STAGE WRAPPER === */
+    #stage-area {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      min-width: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    #game-canvas {
+      display: block;
+      border-radius: 22px;
+      box-shadow: 0 0 36px rgba(56, 232, 255, 0.18), 0 12px 34px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(94, 234, 255, 0.25);
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    #first-drop-hint {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(7, 11, 31, 0.86);
+      border: 1px solid rgba(56, 232, 255, 0.45);
+      color: #e0f2fe;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      pointer-events: none;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    #banner {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      background: linear-gradient(90deg, rgba(16, 24, 58, 0.94), rgba(59, 20, 92, 0.94));
+      border: 1px solid rgba(253, 224, 71, 0.72);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      pointer-events: none;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    /* === TACTICAL TOOLS BAR === */
+    #tools-panel {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      padding: 7px;
+    }
+
+    .tool-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 8px 6px;
+      border-radius: 12px;
+      border: 1px solid rgba(94, 234, 255, 0.32);
+      background: linear-gradient(180deg, rgba(24, 38, 78, 0.92), rgba(11, 18, 42, 0.94));
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .tool-btn:hover:not(:disabled) { border-color: var(--cyan); transform: translateY(-1px); }
+    .tool-btn:active:not(:disabled) { transform: scale(0.96); }
+    .tool-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .tool-btn.refill-ready {
+      border-color: rgba(253, 224, 71, 0.72);
+      background: linear-gradient(180deg, rgba(66, 46, 16, 0.92), rgba(34, 22, 10, 0.94));
+    }
+
+    .tool-title {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .tool-sub {
+      font-size: 10px;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .tool-btn.refill-ready .tool-sub { color: var(--gold); }
+
+    /* === EVOLUTION STRIP (Mobile) / WHEEL PANEL (Desktop) === */
+    #evo-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2px;
+      padding: 5px 8px;
+      overflow: hidden;
+    }
+
+    .evo-dot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .evo-dot canvas {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .evo-dot.active {
+      filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.9));
+    }
+
+    /* === DESKTOP SIDEBARS (Hidden on Mobile Portrait, Shown on >= 840px) === */
+    #left-sidebar, #right-sidebar {
+      display: none;
+    }
+
+    @media (min-width: 840px) {
+      #app-shell {
+        grid-template-columns: 270px minmax(360px, 1fr) 280px;
+        grid-template-rows: minmax(0, 1fr);
+        gap: 16px;
+        padding: 14px 18px;
+        align-items: stretch;
+      }
+
+      #top-bar, #tools-panel, #evo-strip {
+        display: none;
+      }
+
+      #left-sidebar, #right-sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      .side-card {
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .brand-title {
+        font-size: 20px;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        background: linear-gradient(90deg, #ffffff, #38e8ff, #f472b6);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        line-height: 1.15;
+      }
+
+      .brand-badge {
+        display: inline-block;
+        align-self: flex-start;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.09em;
+        color: var(--cyan);
+        background: rgba(56, 232, 255, 0.12);
+        border: 1px solid rgba(56, 232, 255, 0.32);
+        border-radius: 999px;
+        padding: 3px 9px;
+      }
+
+      .desktop-scores {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .score-box {
+        background: rgba(6, 10, 26, 0.72);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 12px;
+        padding: 8px 10px;
+      }
+
+      .daily-box {
+        background: rgba(253, 224, 71, 0.07);
+        border: 1px solid rgba(253, 224, 71, 0.28);
+        border-radius: 12px;
+        padding: 9px 10px;
+        font-size: 12px;
+      }
+
+      .daily-head {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 800;
+        color: var(--gold);
+        margin-bottom: 4px;
+      }
+
+      .daily-desc {
+        color: #e2e8f0;
+        font-size: 11px;
+      }
+
+      .desktop-tools {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .desktop-tools .tool-btn {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 10px 12px;
+        text-align: left;
+      }
+
+      .tool-left {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .tool-desc {
+        font-size: 10px;
+        color: var(--muted);
+      }
+
+      .next-card-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .evo-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        overflow-y: auto;
+        padding-right: 2px;
+      }
+
+      .evo-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(7, 12, 30, 0.65);
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        border-radius: 10px;
+        padding: 4px 6px;
+      }
+
+      .evo-item.discovered { border-color: rgba(94, 234, 255, 0.28); }
+      .evo-item.highest-now { border-color: rgba(253, 224, 71, 0.72); background: rgba(253, 224, 71, 0.08); }
+
+      .evo-meta {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+
+      .evo-name {
+        font-size: 10px;
+        font-weight: 800;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .evo-pts {
+        font-size: 9px;
+        color: var(--muted);
+      }
+
+      .theme-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+
+      .theme-btn {
+        border-radius: 10px;
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        background: rgba(10, 16, 38, 0.8);
+        color: var(--text);
+        padding: 7px 8px;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: left;
+      }
+
+      .theme-btn.active { border-color: var(--cyan); box-shadow: 0 0 12px rgba(56, 232, 255, 0.28); }
+      .theme-btn:disabled { opacity: 0.48; cursor: not-allowed; }
+      .theme-sub { display: block; font-size: 9px; color: var(--muted); margin-top: 2px; }
+
+      .controls-hint {
+        margin-top: auto;
+        font-size: 11px;
+        color: var(--muted);
+        text-align: center;
+      }
+    }
+
+    /* === OVERLAYS / MODALS === */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(4, 7, 20, 0.74);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 390px;
+      background: linear-gradient(180deg, rgba(16, 24, 56, 0.97), rgba(9, 13, 34, 0.98));
+      border: 1px solid rgba(94, 234, 255, 0.36);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 92dvh;
+      overflow-y: auto;
+    }
+
+    .modal-title {
+      font-size: 24px;
+      font-weight: 900;
+      text-align: center;
+      margin: 0;
+      background: linear-gradient(90deg, #ffffff, #38e8ff, #fde047);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .modal-sub {
+      text-align: center;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin: -6px 0 0;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.52; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38e8ff, #6366f1);
+      color: #050816;
+      box-shadow: 0 8px 24px rgba(56, 232, 255, 0.34);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #fde047, #f97316);
+      color: #1a0c02;
+      box-shadow: 0 8px 24px rgba(253, 224, 71, 0.3);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      color: var(--text);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .summary-cell {
+      background: rgba(6, 10, 26, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(6, 10, 26, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .modal-themes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: rgba(15, 23, 48, 0.95);
+      border: 1px solid rgba(56, 232, 255, 0.55);
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      pointer-events: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    #m-next-canvas { width: 34px; height: 34px; display: block; }
+    #d-next-canvas { width: 52px; height: 52px; display: block; }
+  </style>
+</head>
+<body>
+  <div id="app-shell">
+    <!-- MOBILE TOP HUD -->
+    <header id="top-bar" class="glass-card">
+      <div class="score-group">
+        <div class="stat-pill">
+          <span class="stat-label">Score</span>
+          <span id="m-score" class="stat-value">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Best</span>
+          <span id="m-best" class="stat-value gold">0</span>
+        </div>
+      </div>
+      <div class="next-inline">
+        <span>NEXT</span>
+        <canvas id="m-next-canvas" width="34" height="34"></canvas>
+      </div>
+      <div class="icon-actions">
+        <button id="m-btn-audio" class="icon-btn" type="button" aria-label="Toggle Sound">🔊</button>
+        <button id="m-btn-settings" class="icon-btn" type="button" aria-label="Settings">⚙</button>
+      </div>
+    </header>
+
+    <!-- DESKTOP LEFT PANEL -->
+    <aside id="left-sidebar">
+      <div class="glass-card side-card">
+        <span id="platform-badge" class="brand-badge">ORBITAL MERGE</span>
+        <div class="brand-title">COSMIC DROP</div>
+        <div class="desktop-scores">
+          <div class="score-box">
+            <div class="stat-label">Score</div>
+            <div id="d-score" class="stat-value">0</div>
+          </div>
+          <div class="score-box">
+            <div class="stat-label">Best</div>
+            <div id="d-best" class="stat-value gold">0</div>
+          </div>
+        </div>
+        <div class="daily-box">
+          <div class="daily-head">
+            <span>DAILY CHALLENGE</span>
+            <span id="d-daily-status">ACTIVE</span>
+          </div>
+          <div id="d-daily-desc" class="daily-desc">Reach 1,500 pts or Tier 6</div>
+        </div>
+      </div>
+
+      <div class="glass-card side-card" style="flex: 1;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="stat-label" style="color:var(--cyan);">Tactical Tools</span>
+          <div class="icon-actions">
+            <button id="d-btn-audio" class="icon-btn" type="button" aria-label="Toggle Sound">🔊</button>
+            <button id="d-btn-settings" class="icon-btn" type="button" aria-label="Settings">⚙</button>
+          </div>
+        </div>
+        <div class="desktop-tools">
+          <button id="d-tool-shake" class="tool-btn" type="button">
+            <span class="tool-left">
+              <span class="tool-title">🌀 GRAVITY SHAKE</span>
+              <span class="tool-desc">Swirl pile for surprise combos</span>
+            </span>
+            <span id="d-shake-badge" class="tool-sub">1 FREE</span>
+          </button>
+          <button id="d-tool-zap" class="tool-btn" type="button">
+            <span class="tool-left">
+              <span class="tool-title">⚡ LASER ZAP</span>
+              <span class="tool-desc">Vaporize Tier 0–1 clutter</span>
+            </span>
+            <span id="d-zap-badge" class="tool-sub">1 FREE</span>
+          </button>
+          <button id="d-tool-clear" class="tool-btn" type="button">
+            <span class="tool-left">
+              <span class="tool-title">✨ TOP CLEAR</span>
+              <span class="tool-desc">Clear top 35% danger zone</span>
+            </span>
+            <span id="d-clear-badge" class="tool-sub">1 FREE</span>
+          </button>
+        </div>
+        <div id="d-ad-guard-hint" class="controls-hint">
+          Drag / Click or ← → Space to Drop
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTER PLAYFIELD STAGE -->
+    <main id="stage-area">
+      <div id="banner" class="hidden"></div>
+      <canvas id="game-canvas" width="380" height="560"></canvas>
+      <div id="first-drop-hint" class="hidden">Drag &amp; release to drop • Merge matching planets!</div>
+    </main>
+
+    <!-- MOBILE EVOLUTION STRIP -->
+    <div id="evo-strip" class="glass-card" aria-label="Cosmic Evolution Progress"></div>
+
+    <!-- MOBILE BOTTOM TACTICAL TOOLS -->
+    <footer id="tools-panel" class="glass-card">
+      <button id="m-tool-shake" class="tool-btn" type="button">
+        <span class="tool-title">🌀 SHAKE</span>
+        <span id="m-shake-badge" class="tool-sub">1 FREE</span>
+      </button>
+      <button id="m-tool-zap" class="tool-btn" type="button">
+        <span class="tool-title">⚡ ZAP</span>
+        <span id="m-zap-badge" class="tool-sub">1 FREE</span>
+      </button>
+      <button id="m-tool-clear" class="tool-btn" type="button">
+        <span class="tool-title">✨ CLEAR</span>
+        <span id="m-clear-badge" class="tool-sub">1 FREE</span>
+      </button>
+    </footer>
+
+    <!-- DESKTOP RIGHT SIDEBAR -->
+    <aside id="right-sidebar">
+      <div class="glass-card side-card">
+        <div class="next-card-row">
+          <div>
+            <div class="stat-label" style="color:var(--cyan);">Next Planet</div>
+            <div id="d-next-name" style="font-size:15px;font-weight:900;margin-top:2px;">Lunar Pearl</div>
+          </div>
+          <canvas id="d-next-canvas" width="52" height="52"></canvas>
+        </div>
+      </div>
+
+      <div class="glass-card side-card" style="flex:1;min-height:0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="stat-label" style="color:var(--gold);">Evolution Wheel</span>
+          <span id="d-discovered-count" class="stat-label">3 / 11</span>
+        </div>
+        <div id="d-evo-grid" class="evo-grid"></div>
+      </div>
+
+      <div class="glass-card side-card">
+        <span class="stat-label" style="color:var(--pink);">Cosmic Themes</span>
+        <div id="d-theme-list" class="theme-list"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- TITLE / START OVERLAY -->
+  <div id="menu-overlay" class="overlay">
+    <div class="modal">
+      <h1 class="modal-title">COSMIC DROP</h1>
+      <p class="modal-sub">Drop &amp; merge planets up to the Aether Supernova!</p>
+      <div class="summary-grid">
+        <div class="summary-cell">
+          <div class="stat-label">Best Score</div>
+          <div id="menu-best" class="stat-value gold">0</div>
+        </div>
+        <div class="summary-cell">
+          <div class="stat-label">Discovered</div>
+          <div id="menu-discovered" class="stat-value">3 / 11</div>
+        </div>
+      </div>
+      <div style="background:rgba(253,224,71,0.08);border:1px solid rgba(253,224,71,0.3);border-radius:12px;padding:10px;text-align:center;font-size:12px;">
+        <div style="font-weight:900;color:var(--gold);margin-bottom:2px;">DAILY CHALLENGE</div>
+        <div id="menu-daily-goal" style="color:#e2e8f0;">Reach 1,500 pts or Amethyst Nebula</div>
+      </div>
+      <button id="btn-play" class="btn btn-primary" type="button" disabled>PLAY NOW</button>
+      <button id="btn-daily-play" class="btn btn-ghost" type="button" disabled>PLAY DAILY SEED</button>
+    </div>
+  </div>
+
+  <!-- SETTINGS / PAUSE OVERLAY -->
+  <div id="settings-overlay" class="overlay hidden">
+    <div class="modal">
+      <h2 class="modal-title" style="font-size:21px;">SETTINGS</h2>
+      <div class="settings-row">
+        <span>Sound Effects</span>
+        <button id="btn-toggle-sfx" class="btn btn-ghost" style="padding:7px 14px;font-size:12px;" type="button">ON</button>
+      </div>
+      <div class="settings-row">
+        <span>Cosmic Music</span>
+        <button id="btn-toggle-bgm" class="btn btn-ghost" style="padding:7px 14px;font-size:12px;" type="button">ON</button>
+      </div>
+      <div class="settings-row">
+        <span>Reduce Motion</span>
+        <button id="btn-toggle-motion" class="btn btn-ghost" style="padding:7px 14px;font-size:12px;" type="button">OFF</button>
+      </div>
+      <div>
+        <div class="stat-label" style="margin-bottom:6px;color:var(--pink);">Unlockable Themes</div>
+        <div id="modal-theme-list" class="modal-themes"></div>
+      </div>
+      <button id="btn-resume" class="btn btn-primary" type="button">RESUME</button>
+      <button id="btn-restart-from-pause" class="btn btn-ghost" type="button">RESTART RUN</button>
+    </div>
+  </div>
+
+  <!-- GAME OVER / EMERGENCY CONTINUE OVERLAY -->
+  <div id="gameover-overlay" class="overlay hidden">
+    <div class="modal">
+      <h2 id="go-title" class="modal-title">ORBIT OVERFLOW</h2>
+      <p id="go-sub" class="modal-sub">Keep your high-score stack alive with Emergency Clear!</p>
+      <div class="summary-grid">
+        <div class="summary-cell">
+          <div class="stat-label">Score</div>
+          <div id="go-score" class="stat-value">0</div>
+        </div>
+        <div class="summary-cell">
+          <div class="stat-label">Best</div>
+          <div id="go-best" class="stat-value gold">0</div>
+        </div>
+        <div class="summary-cell">
+          <div class="stat-label">Merges</div>
+          <div id="go-merges" class="stat-value">0</div>
+        </div>
+        <div class="summary-cell">
+          <div class="stat-label">Top Planet</div>
+          <div id="go-highest" class="stat-value" style="font-size:14px;">Mars</div>
+        </div>
+      </div>
+      <button id="btn-continue-clear" class="btn btn-gold" type="button">✨ EMERGENCY CLEAR (FREE)</button>
+      <button id="btn-play-again" class="btn btn-primary" type="button">PLAY AGAIN</button>
+      <button id="btn-back-menu" class="btn btn-ghost" type="button">MAIN MENU</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

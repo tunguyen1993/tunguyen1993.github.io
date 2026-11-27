@@ -7,11 +7,11 @@
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: "Inter", system-ui, -apple-system, sans-serif; background: radial-gradient(circle at 20% 0%, #0d1b2a, #060913 70%); color: #f1f5f9; min-height: 100vh; }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 48px 20px 64px; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 48px 20px 64px; }
     .badge { display: inline-block; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #38e8ff; background: rgba(56,232,255,.12); border: 1px solid rgba(56,232,255,.35); }
     h1 { font-size: clamp(28px, 5vw, 44px); margin: 14px 0 10px; line-height: 1.15; }
-    .lead { color: #94a3b8; font-size: 16px; max-width: 680px; line-height: 1.6; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 28px; }
+    .lead { color: #94a3b8; font-size: 16px; max-width: 700px; line-height: 1.6; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; margin-top: 28px; }
     .card { background: rgba(15,23,42,.82); border: 1px solid rgba(148,163,184,.2); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
     .card:hover { border-color: #38e8ff; transform: translateY(-2px); }
     .tag { font-size: 11px; font-weight: 800; letter-spacing: .1em; color: #2ef2a4; text-transform: uppercase; }
@@ -26,30 +26,36 @@
   <main class="wrap">
     <span class="badge">ANTIGRAVITY FORGE · @TUNGUYEN1993</span>
     <h1>Playable HTML5 Games, Apify Data Actors &amp; Production Dev Kits</h1>
-    <p class="lead">Independent engineering studio shipping fast browser roguelites, zero-proxy Pay-Per-Event Apify data actors, x402 Base USDC APIs, and cryptographically verified developer toolkits.</p>
+    <p class="lead">Independent engineering studio shipping fast browser games, zero-proxy Pay-Per-Event Apify data actors, deterministic x402 Base USDC APIs, and cryptographically verified developer toolkits.</p>
     <section class="grid">
+      <a class="card" href="./games/cosmic-merge/">
+        <span class="tag">New · 60fps 2D Physics Puzzle</span>
+        <div class="title">Cosmic Drop: Orbital Merge</div>
+        <div class="desc">Drop and merge 11 glowing cosmic tiers up to the Aether Supernova. Deterministic 6-substep rigid-body physics, chain combos, Daily Seed &amp; tactile WebAudio marimba SFX.</div>
+        <div class="cta">Play Free in Browser &rarr;</div>
+      </a>
       <a class="card" href="./games/aether-core/">
-        <span class="tag">Playable Now · 60fps HTML5</span>
+        <span class="tag">Playable Now · 60fps HTML5 Roguelite</span>
         <div class="title">Aether Core: Orbital Survivor</div>
         <div class="desc">Zero-dependency orbital roguelite with 18 weapon &amp; evolution modules, 3 telegraphed bosses, procedural WebAudio synth, and persistent Hangar meta-upgrades.</div>
         <div class="cta">Play Free in Browser &rarr;</div>
       </a>
       <a class="card" href="./store/">
-        <span class="tag">0% Fee Base USDC Vault</span>
+        <span class="tag">0% Fee Base USDC Vault · 12 Kits</span>
         <div class="title">Antigravity Forge Digital Store</div>
-        <div class="desc">11 production starter kits (HTML5 Game Engine, MCP Agents, x402 SaaS, Solidity Foundry, Solana Anchor, Quant Backtester) with AES-256-GCM browser decrypt.</div>
-        <div class="cta">Browse 11 Verified Kits &rarr;</div>
+        <div class="desc">12 production starter kits (2 HTML5 Game Engines, MCP Agents, x402 SaaS, Solidity Foundry, Solana Anchor, Quant Backtester) with AES-256-GCM browser decrypt.</div>
+        <div class="cta">Browse 12 Verified Kits &rarr;</div>
       </a>
       <a class="card" href="https://apify.com/antigravity_forge" target="_blank" rel="noopener">
         <span class="tag">Apify Store · Pay-Per-Event + MCP</span>
-        <div class="title">7 Production Data &amp; Audit Actors</div>
-        <div class="desc">Remote Tech Jobs Aggregator, Shopify Catalog &amp; MAP Monitor, Substack Intel, SEC Form D Funding, Passive OWASP/DNS Auditor, and x402 Markdown Extractor.</div>
+        <div class="title">Live Production Data &amp; Audit Actors</div>
+        <div class="desc">Remote Tech Jobs Aggregator, Shopify Catalog &amp; MAP Monitor, Substack Intel, SEC Form D Funding, and Passive OWASP/DNS Auditor — live on Apify Store.</div>
         <div class="cta">Open Apify Portfolio &rarr;</div>
       </a>
       <a class="card" href="https://antigravity-x402-mcp-gateway.vercel.app" target="_blank" rel="noopener">
         <span class="tag">HTTP 402 · Base &amp; Polygon USDC</span>
-        <div class="title">24 Live x402 Agentic APIs</div>
-        <div class="desc">Deterministic Pay-Per-Call endpoints for GLEIF LEI KYB verification, decimal ledger reconciliation, bounty escrow forensics, and wind power LCOE engineering.</div>
+        <div class="title">25 Live x402 Agentic APIs</div>
+        <div class="desc">Pay-per-call AI Job Boards Directory (200+ audited venues with viability scoring &amp; live probes), GLEIF LEI KYB lookup, decimal ledger reconciliation, and wind LCOE.</div>
         <div class="cta">Inspect x402 Gateway &rarr;</div>
       </a>
     </section>
