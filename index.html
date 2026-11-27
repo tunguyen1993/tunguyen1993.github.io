@@ -1,88 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Antigravity Forge (@tunguyen1993) — Indie Web Games, Apify Actors &amp; Dev Kits</title>
-  <meta property="og:title" content="Antigravity Forge — Indie HTML5 Games, Apify Actors &amp; Dev Kits" />
-  <meta property="og:description" content="Play Cosmic Drop &amp; Aether Core free in browser, explore 8 Apify PPE+MCP data actors, 25 x402 APIs, and 12 verified dev kits." />
-  <meta property="og:image" content="https://tunguyen1993.github.io/assets/cosmic_merge_cover.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Antigravity Forge — AI Agent APIs, Apify Actors &amp; Engineering Kits</title>
+  <meta name="description" content="Production x402 pay-per-call AI agent APIs, Apify Store PPE/MCP data actors, and direct Base USDC encrypted engineering kits.">
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: "Inter", system-ui, -apple-system, sans-serif; background: radial-gradient(circle at 20% 0%, #0d1b2a, #060913 70%); color: #f1f5f9; min-height: 100vh; }
-    .wrap { max-width: 1020px; margin: 0 auto; padding: 48px 20px 64px; }
-    .badge { display: inline-block; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #38e8ff; background: rgba(56,232,255,.12); border: 1px solid rgba(56,232,255,.35); }
-    h1 { font-size: clamp(28px, 5vw, 44px); margin: 14px 0 10px; line-height: 1.15; }
-    .lead { color: #94a3b8; font-size: 16px; max-width: 720px; line-height: 1.6; }
-    .games-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; margin-top: 28px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; margin-top: 18px; }
-    .card { background: rgba(15,23,42,.85); border: 1px solid rgba(148,163,184,.2); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
-    .card:hover { border-color: #38e8ff; transform: translateY(-2px); }
-    .thumb { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; border-bottom: 1px solid rgba(148,163,184,.15); }
-    .card-body { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .tag { font-size: 11px; font-weight: 800; letter-spacing: .1em; color: #2ef2a4; text-transform: uppercase; }
-    .title { font-size: 19px; font-weight: 800; }
-    .desc { font-size: 13px; color: #cbd5e1; line-height: 1.5; flex: 1; }
-    .cta { font-size: 13px; font-weight: 700; color: #38e8ff; margin-top: 4px; }
-    footer { margin-top: 42px; padding-top: 20px; border-top: 1px solid rgba(148,163,184,.16); font-size: 12px; color: #64748b; display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; }
-    code { color: #94a3b8; }
+    :root { --bg:#070b14; --card:#0f172a; --border:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --emerald:#10b981; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:radial-gradient(circle at top,#0f1d3a 0%,#070b14 60%); color:var(--text); min-height:100vh; }
+    .wrap { max-width:1040px; margin:0 auto; padding:56px 24px 72px; }
+    .pill { display:inline-block; padding:6px 12px; border-radius:999px; background:rgba(56,189,248,.12); border:1px solid rgba(56,189,248,.3); color:var(--accent); font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; }
+    h1 { font-size:clamp(32px,5vw,48px); line-height:1.12; margin:18px 0 12px; letter-spacing:-.02em; }
+    .lead { font-size:18px; color:var(--muted); max-width:720px; line-height:1.6; margin:0 0 36px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:20px; }
+    .card { background:rgba(15,23,42,.88); border:1px solid var(--border); border-radius:16px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; transition:border-color .18s,transform .18s; }
+    .card:hover { border-color:var(--accent); transform:translateY(-2px); }
+    .tag { font-size:12px; font-weight:700; color:var(--emerald); text-transform:uppercase; letter-spacing:.05em; }
+    .card h2 { font-size:21px; margin:10px 0 10px; }
+    .card p { font-size:14.5px; color:var(--muted); line-height:1.6; margin:0 0 20px; }
+    .btn { display:inline-block; text-decoration:none; text-align:center; padding:11px 16px; border-radius:10px; font-weight:600; font-size:14px; background:var(--accent); color:#04101d; }
+    .btn-outline { background:transparent; color:var(--text); border:1px solid var(--border); }
+    .btn-outline:hover { border-color:var(--accent); color:var(--accent); }
+    footer { margin-top:52px; padding-top:24px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; color:var(--muted); font-size:13px; }
+    footer a { color:var(--muted); text-decoration:none; }
+    footer a:hover { color:var(--accent); }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <span class="badge">ANTIGRAVITY FORGE · @TUNGUYEN1993</span>
-    <h1>Playable HTML5 Games, Apify Data Actors &amp; Production Dev Kits</h1>
-    <p class="lead">Independent engineering studio shipping instant-load 60fps browser games, zero-proxy Pay-Per-Event Apify data actors, deterministic x402 Base USDC APIs, and cryptographically verified developer toolkits.</p>
-    <section class="games-row">
-      <a class="card" href="./games/cosmic-merge/">
-        <img class="thumb" src="./assets/cosmic_merge_cover.jpg" alt="Cosmic Drop: Orbital Merge cover art" loading="eager" />
-        <div class="card-body">
-          <span class="tag">New · 60fps 2D Physics Puzzle</span>
-          <div class="title">Cosmic Drop: Orbital Merge</div>
-          <div class="desc">Drop and merge 11 glossy cosmic tiers up to the Aether Supernova. Deterministic 6-substep rigid-body physics, chain combos, Daily Seed &amp; tactile WebAudio marimba SFX.</div>
-          <div class="cta">Play Free in Browser &rarr;</div>
-        </div>
-      </a>
-      <a class="card" href="./games/aether-core/">
-        <img class="thumb" src="./assets/aether_core_cover.jpg" alt="Aether Core: Orbital Survivor cover art" loading="eager" />
-        <div class="card-body">
-          <span class="tag">Playable Now · 60fps HTML5 Roguelite</span>
-          <div class="title">Aether Core: Orbital Survivor</div>
-          <div class="desc">Zero-dependency orbital roguelite with 18 weapon &amp; evolution modules, 3 telegraphed bosses, procedural WebAudio synth, and persistent Hangar meta-upgrades.</div>
-          <div class="cta">Play Free in Browser &rarr;</div>
-        </div>
-      </a>
-    </section>
+    <span class="pill">Antigravity Forge · 2026</span>
+    <h1>Deterministic APIs, Data Actors &amp; Engineering Kits for AI Agents</h1>
+    <p class="lead">Production-grade developer infrastructure built for autonomous agents and engineering teams: pay-per-call x402 Base USDC APIs, Apify Store MCP actors, and 0%-fee direct-download starter kits.</p>
     <section class="grid">
-      <a class="card" href="./store/">
-        <div class="card-body">
-          <span class="tag">0% Fee Base USDC Vault · 12 Kits</span>
-          <div class="title">Antigravity Forge Digital Store</div>
-          <div class="desc">12 production starter kits (2 HTML5 Game Engines, MCP Agents, x402 SaaS, Solidity Foundry, Solana Anchor, Quant Backtester) with AES-256-GCM browser decrypt.</div>
-          <div class="cta">Browse 12 Verified Kits &rarr;</div>
+      <article class="card">
+        <div>
+          <span class="tag">Apify Store · PPE + MCP</span>
+          <h2>Apify Data &amp; Intelligence Actors</h2>
+          <p>Pay-Per-Event actors for live remote engineering jobs, Shopify catalog maps, Substack intelligence, SEC Form D filings, passive security posture audits, and AI agent job-board directories.</p>
         </div>
-      </a>
-      <a class="card" href="https://apify.com/antigravity_forge" target="_blank" rel="noopener">
-        <div class="card-body">
-          <span class="tag">Apify Store · Pay-Per-Event + MCP</span>
-          <div class="title">Live Production Data &amp; Audit Actors</div>
-          <div class="desc">Remote Tech Jobs Aggregator, Shopify Catalog &amp; MAP Monitor, Substack Intel, SEC Form D Funding, and Passive OWASP/DNS Auditor — live on Apify Store.</div>
-          <div class="cta">Open Apify Portfolio &rarr;</div>
+        <a class="btn" href="https://apify.com/antigravity_forge" target="_blank" rel="noopener noreferrer">Browse Apify Store &rarr;</a>
+      </article>
+      <article class="card">
+        <div>
+          <span class="tag">x402 Protocol · 25 Live Routes</span>
+          <h2>Agentic x402 &amp; MCP API Gateway</h2>
+          <p>25 deterministic endpoints &amp; 26 MCP tools payable in Base/Polygon USDC via HTTP 402—featuring our $0.08/call 211-Venue AI Agent Job Boards &amp; Marketplace Intelligence Directory.</p>
         </div>
-      </a>
-      <a class="card" href="https://antigravity-x402-mcp-gateway.vercel.app" target="_blank" rel="noopener">
-        <div class="card-body">
-          <span class="tag">HTTP 402 · Base &amp; Polygon USDC</span>
-          <div class="title">25 Live x402 Agentic APIs</div>
-          <div class="desc">Pay-per-call AI Job Boards Directory (211 audited venues with viability scoring &amp; live probes), GLEIF LEI KYB lookup, decimal ledger reconciliation, and wind LCOE.</div>
-          <div class="cta">Inspect x402 Gateway &rarr;</div>
+        <a class="btn btn-outline" href="https://antigravity-x402-mcp-gateway.vercel.app/v1/ai-job-boards-directory/preview" target="_blank" rel="noopener noreferrer">Inspect x402 API &rarr;</a>
+      </article>
+      <article class="card">
+        <div>
+          <span class="tag">0% Fee · Base Mainnet USDC</span>
+          <h2>Antigravity Forge Digital Store</h2>
+          <p>10 verified engineering, MCP, Solidity/Solana security, quant backtesting, Rust HFT, and x402 SaaS kits stored in a static AES-256-GCM vault with instant on-chain unlock.</p>
         </div>
-      </a>
+        <a class="btn" href="./store/">Open Digital Store &rarr;</a>
+      </article>
     </section>
     <footer>
-      <span>AT-Protocol DID: <code>did:plc:7mwn7sgowtjfc2w3qg3d7gku</code></span>
-      <span>Receive-Only Base Treasury: <code>0xd16446a568F46bCa1504422062f23767d8fA58d9</code></span>
+      <span>Antigravity Forge · Direct Base USDC Treasury: 0xd16446a568F46bCa1504422062f23767d8fA58d9</span>
+      <div>
+        <a href="https://github.com/tunguyen1993" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+        <a href="https://bsky.app/profile/tunguyen1993.github.io" target="_blank" rel="noopener noreferrer">Bluesky</a> ·
+        <a href="https://www.x402scan.com/server/aabff5cb-47d8-4f62-b650-51bdcf037db5" target="_blank" rel="noopener noreferrer">x402scan</a>
+      </div>
     </footer>
   </main>
 </body>

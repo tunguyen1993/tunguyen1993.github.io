@@ -186,7 +186,7 @@ function renderCategories() {
   bar.textContent = "";
 
   const products = state.catalog.products || [];
-  const categories = state.catalog.categories || ["All", "Game Dev", "AI & MCP Agents", "Web3 & Security", "SaaS & Data"];
+  const categories = state.catalog.categories || ["All", "AI & MCP Agents", "Web3 & Security", "SaaS & Data"];
 
   categories.forEach((cat) => {
     const count = cat === "All" ? products.length : products.filter((p) => p.category === cat).length;
@@ -688,13 +688,15 @@ function bindEvents() {
     }
   });
 
-  document.getElementById("featuredBuyGameBtn")?.addEventListener("click", () => {
-    const item = findItemBySku("aether-core-html5-roguelite-starter-kit");
+  document.getElementById("featuredBuyGameBtn")?.addEventListener("click", (e) => {
+    const sku = e.currentTarget?.getAttribute("data-sku") || "mcp-autonomous-agent-starter-kit";
+    const item = findItemBySku(sku);
     if (item) openCheckoutModal(item);
   });
 
-  document.getElementById("featuredInspectGameBtn")?.addEventListener("click", () => {
-    const item = findItemBySku("aether-core-html5-roguelite-starter-kit");
+  document.getElementById("featuredInspectGameBtn")?.addEventListener("click", (e) => {
+    const sku = e.currentTarget?.getAttribute("data-sku") || "mcp-autonomous-agent-starter-kit";
+    const item = findItemBySku(sku);
     if (item) openInspectModal(item);
   });
 

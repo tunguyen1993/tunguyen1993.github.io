@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "store_name": "Antigravity Forge Store",
-  "generated_utc": "2026-11-27T03:38:53Z",
+  "generated_utc": "2026-11-27T04:51:01Z",
   "payment": {
     "network": "Base Mainnet",
     "chain_id": 8453,
@@ -14,34 +14,31 @@
     "default_unlock_api": "https://antigravity-x402-mcp-gateway.vercel.app"
   },
   "ecosystem": {
-    "arcade_play_url": "../games/aether-core/",
     "apify_store_url": "https://apify.com/antigravity_forge",
     "x402_gateway_url": "https://antigravity-x402-mcp-gateway.vercel.app",
+    "ai_job_boards_api_url": "https://antigravity-x402-mcp-gateway.vercel.app/v1/ai-job-boards-directory/preview",
     "basescan_treasury_url": "https://basescan.org/address/0xd16446a568F46bCa1504422062f23767d8fA58d9"
   },
   "categories": [
     "All",
-    "Game Dev",
     "AI & MCP Agents",
     "Web3 & Security",
     "SaaS & Data"
   ],
-  "product_count": 12,
+  "product_count": 10,
   "bundle": {
     "sku": "all-access-bundle",
-    "title": "Antigravity Forge All-Access Vault (12 Verified Kits)",
-    "tagline": "Unlock every commercial game kit, MCP server, audit suite & boilerplate in one encrypted archive — save $191 USDC (48% off).",
+    "title": "Antigravity Forge All-Access Vault (10 Verified Kits)",
+    "tagline": "Unlock every MCP server, x402 boilerplate, DeFi audit suite & engineering kit in one encrypted archive — save $159 USDC (45% off).",
     "category": "All-Access Bundle",
-    "badge": "Save 48% · Full Vault",
+    "badge": "Save 45% · Full Vault",
     "featured": true,
-    "price_usd": 199,
-    "price_micro_usdc": 199000000,
-    "standalone_total_usd": 390,
-    "savings_usd": 191,
-    "savings_pct": 48,
+    "price_usd": 193,
+    "price_micro_usdc": 193000000,
+    "standalone_total_usd": 352,
+    "savings_usd": 159,
+    "savings_pct": 45,
     "included_skus": [
-      "aether-core-html5-roguelite-starter-kit",
-      "cosmic-drop-physics-merge-starter-kit",
       "agentic-x402-saas-boilerplate",
       "ai-coding-agent-eval-swe-harness",
       "director-prompts-system-specs-bible",
@@ -55,23 +52,15 @@
     ],
     "filename": "antigravity_forge_all_access_bundle_2026.zip",
     "vault_path": "vault/all-access-bundle.zip.enc",
-    "zip_bytes": 951173,
-    "enc_bytes": 951189,
-    "uncompressed_bytes": 948917,
-    "uncompressed_kb": 926.7,
-    "file_count": 13,
+    "zip_bytes": 847106,
+    "enc_bytes": 847122,
+    "uncompressed_bytes": 845188,
+    "uncompressed_kb": 825.4,
+    "file_count": 11,
     "files": [
       {
         "path": "00_BUNDLE_MANIFEST.md",
-        "size_bytes": 2623
-      },
-      {
-        "path": "kits/aether_core_starter_kit_commercial_v1.zip",
-        "size_bytes": 55705
-      },
-      {
-        "path": "kits/cosmic_merge_starter_kit_commercial_v1.zip",
-        "size_bytes": 47650
+        "size_bytes": 2249
       },
       {
         "path": "kits/agentic_x402_saas_boilerplate_2026.zip",
@@ -115,194 +104,12 @@
       }
     ],
     "preview_file": "00_BUNDLE_MANIFEST.md",
-    "preview_snippet": "# Antigravity Forge — All-Access Vault Bundle (2026)\n\nIncluded Kits: 12\nLicense: Commercial Single-Seat / Studio License (see each kit's README/LICENSE)\n\n## Included Archives\n\n- `aether-core-html5-roguelite-starter-kit` — **Aether Core: Orbital Survivor — Commercial HTML5 Game & Starter Kit** (`kits/aether_core_starter_kit_commercial_\n- `cosmic-drop-physics-merge-starter-kit` — **Cosmic Drop: Orbital Merge — HTML5 2D Physics Puzzle Starter Kit** (`kits/cosmic_merge_starter_kit_commercial_v1.z\n- `agentic-x402-saas-boilerplate` — **Zero-Deposit Agentic Commerce: x402 API Micro-SaaS Boilerplate** (`kits/agentic_x402_saas_boilerplate_2026.zip`, $35 stand\n- `ai-coding-agent-eval-swe-harness` — **Autonomous SWE Agent Evaluation & Multi-Model Council Harness** (`kits/ai_coding_agent_eval_and_SWE_harness_2026.zip`,\n- `director-prompts-system-specs-bible` — **500 Production AI Engineering System Prompts & Visual Director Bible** (`kits/director_prompts_and_system_specs_bibl\n- `mcp-autonomous-agent-starter-kit` — **Production MCP & Autonomous Agent Server Kit (2026)** (`kits/mcp_autonomous_agent_starter_kit_2026.zip`, $39 standalone\n- `nextjs15-fastapi-stripe-saas-starter` — **Multi-Tenant AI SaaS Starter: Next.js 15 + FastAPI + Stripe Billing** (`kits/nextjs15_fastapi_stripe_saas_starter_2\n- `python-async-playwright-etl-pipelines` — **Compliant Python Async Playwright ETL & Citation-Verified Data Engine** (`kits/python_async_playwright_stealth_dat\n- `quant-crypto-microstructure-backtester` — **Quantitative Crypto Funding-Rate & Microstructure Backtesting Suite** (`kits/quant_crypto_microstructure_backtest\n- `rust-tokio-hft-networking-templates` — **Low-Latency Rust & Tokio Orderbook Sync & Market Data Templates** (`kits/rust_tokio_high_frequency_networking_templa\n- `solana-anchor-rust-security-kit` — **Solana Anchor & Rust Security + On-Chain Forensics Kit (2026)** (`kits/solana_anchor_rust_security_and_mev_kit_2026.zip`\n- `solidity-foundry-audit-suite` — **DeFi & Solidity Security Audit Bible + Foundry PoC Templates** (`kits/solidity_foundry_audit_suite_2026.zip`, $49 standalon\n\n## Quickstart\n1. Unzip any archive inside `kits/` into your workspace.\n2. Review each kit's `01_README*.md` or `README.md` before running tests.\n3. Verify integrity against catalog SHA-256 digests published at https://tunguyen1993.github.io/store/.",
-    "sha256_zip": "696d3214a97f394862edbdebc85e0730f0cca3d1ee6db16c356e579a7c7858e7",
-    "sha256_enc": "78f513ea7a6ab62adbee465f8e09807362387f6ef11bd6e17b49785bff16069e",
+    "preview_snippet": "# Antigravity Forge — All-Access Vault Bundle (2026)\n\nIncluded Kits: 10\nLicense: Commercial Single-Seat / Studio License (see each kit's README/LICENSE)\n\n## Included Archives\n\n- `agentic-x402-saas-boilerplate` — **Zero-Deposit Agentic Commerce: x402 API Micro-SaaS Boilerplate** (`kits/agentic_x402_saas_boilerplate_2026.zip`, $35 stand\n- `ai-coding-agent-eval-swe-harness` — **Autonomous SWE Agent Evaluation & Multi-Model Council Harness** (`kits/ai_coding_agent_eval_and_SWE_harness_2026.zip`,\n- `director-prompts-system-specs-bible` — **500 Production AI Engineering System Prompts & Visual Director Bible** (`kits/director_prompts_and_system_specs_bibl\n- `mcp-autonomous-agent-starter-kit` — **Production MCP & Autonomous Agent Server Kit (2026)** (`kits/mcp_autonomous_agent_starter_kit_2026.zip`, $39 standalone\n- `nextjs15-fastapi-stripe-saas-starter` — **Multi-Tenant AI SaaS Starter: Next.js 15 + FastAPI + Stripe Billing** (`kits/nextjs15_fastapi_stripe_saas_starter_2\n- `python-async-playwright-etl-pipelines` — **Compliant Python Async Playwright ETL & Citation-Verified Data Engine** (`kits/python_async_playwright_stealth_dat\n- `quant-crypto-microstructure-backtester` — **Quantitative Crypto Funding-Rate & Microstructure Backtesting Suite** (`kits/quant_crypto_microstructure_backtest\n- `rust-tokio-hft-networking-templates` — **Low-Latency Rust & Tokio Orderbook Sync & Market Data Templates** (`kits/rust_tokio_high_frequency_networking_templa\n- `solana-anchor-rust-security-kit` — **Solana Anchor & Rust Security + On-Chain Forensics Kit (2026)** (`kits/solana_anchor_rust_security_and_mev_kit_2026.zip`\n- `solidity-foundry-audit-suite` — **DeFi & Solidity Security Audit Bible + Foundry PoC Templates** (`kits/solidity_foundry_audit_suite_2026.zip`, $49 standalon\n\n## Quickstart\n1. Unzip any archive inside `kits/` into your workspace.\n2. Review each kit's `01_README*.md` or `README.md` before running tests.\n3. Verify integrity against catalog SHA-256 digests published at https://tunguyen1993.github.io/store/.",
+    "sha256_zip": "9b51a030f84bfc8988be7d9b4173b9a7f0142291ab4c92eb7ad09c80c953a6b9",
+    "sha256_enc": "5c89fbbfab34d94e0a9c65df8984002e40b1d9e1370100fa3d57844882300d7d",
     "cipher": "AES-256-GCM"
   },
   "products": [
-    {
-      "sku": "aether-core-html5-roguelite-starter-kit",
-      "title": "Aether Core: Orbital Survivor — Commercial HTML5 Game & Starter Kit",
-      "tagline": "Zero-dependency 60fps Canvas 2D orbital roguelite ready for CrazyGames, Telegram Mini Apps & itch.io.",
-      "category": "Game Dev",
-      "badge": "Featured · Playable Demo",
-      "featured": true,
-      "price_usd": 19,
-      "price_micro_usdc": 19000000,
-      "filename": "aether_core_starter_kit_commercial_v1.zip",
-      "vault_path": "vault/aether-core-html5-roguelite-starter-kit.zip.enc",
-      "zip_bytes": 55705,
-      "enc_bytes": 55721,
-      "uncompressed_bytes": 190363,
-      "uncompressed_kb": 185.9,
-      "file_count": 15,
-      "files": [
-        {
-          "path": "LICENSE_COMMERCIAL.txt",
-          "size_bytes": 1203
-        },
-        {
-          "path": "README.md",
-          "size_bytes": 4043
-        },
-        {
-          "path": "index.html",
-          "size_bytes": 23100
-        },
-        {
-          "path": "package.json",
-          "size_bytes": 399
-        },
-        {
-          "path": "package_builds.py",
-          "size_bytes": 5996
-        },
-        {
-          "path": "src/ai.js",
-          "size_bytes": 13926
-        },
-        {
-          "path": "src/audio.js",
-          "size_bytes": 10712
-        },
-        {
-          "path": "src/engine.js",
-          "size_bytes": 31233
-        },
-        {
-          "path": "src/entities.js",
-          "size_bytes": 4595
-        },
-        {
-          "path": "src/main.js",
-          "size_bytes": 23442
-        },
-        {
-          "path": "src/renderer.js",
-          "size_bytes": 22527
-        },
-        {
-          "path": "src/sdk-bridge.js",
-          "size_bytes": 11266
-        },
-        {
-          "path": "src/upgrades.js",
-          "size_bytes": 12239
-        },
-        {
-          "path": "src/weapons.js",
-          "size_bytes": 16019
-        },
-        {
-          "path": "tests/sim_verify.mjs",
-          "size_bytes": 9663
-        }
-      ],
-      "preview_file": "README.md",
-      "preview_snippet": "# Aether Core: Orbital Survivor — Commercial HTML5 Game & Starter Kit\n\nA lightweight (<100 KB), zero-dependency, 60fps HTML5 Canvas 2D orbital roguelite designed to ship out-of-the-box on **CrazyGames (SDK v3)**, **Telegram Mini Ap\n\n## Highlights\n\n- **Instant Load (<1.5s, <100 KB total)**: Pure ES Modules + procedural Canvas 2D vector/bloom visuals + WebAudio synthesized SFX and ambient synthwave BGM. Zer\n- **Addictive High-Retention Core Loop**:\n  - **18 Roguelite Modules**: 10 active weapons (Pulse Turret, Orbital Blades, Chain Arc Coil, Piercing Railgun, Cryo Nova Ring, Homing Micro-Missiles, Gravity\n  - **6 Persistent Hangar Meta-Upgrades** bought with Aether Shards earned every run.\n  - **6 Enemy Classes + 3 Distinct Telegraphed Bosses** (Wave 5 *Solaris Warden*, Wave 10 *Chrono Leviathan*, Wave 15 *Aether Singularity*, plus Endless Overdri\n  - **Daily Missions** (3 deterministic rotating UTC objectives awarding bonus Shards), Combo Multiplier, Elite Supply Caches, and dual Keyboard (`WASD`/Arrows\n- **Built-In Retention-Safe Monetization (`src/sdk-bridge.js`)**:\n  - **Strict Wave ≥ 3 Ad Guard**: Rewarded and midgame ads are hard-blocked before Wave 3 to protect Day-1 retention.\n  - **CrazyGames SDK v3**: Full `loadingStart`, `loadingStop`, `gameplayStart`, `gameplayStop`, `happytime`, `requestAd('rewarded'|'midgame')`, `muteAudio` list\n  - **Telegram Mini App + Adsgram**: `Telegram.WebApp` expand/ready/haptic hooks + Adsgram rewarded ad controller via `window.AETHER_SDK_CONFIG = { adsgramBlock\n  - **Offline / itch.io Standalone Mode**: Runs 100% offline with zero console errors and transparent `DEMO PREVIEW` badges for rewarded UX testing.\n\n## Project Architecture\n\n```text\naether-core-game/\n├── index.html              # Responsive dark-sci-fi HUD, modals & SDK slot\n├── src/\n│   ├── sdk-bridge.js       # CrazyGames v3 + Telegram + Adsgram + Wave>=3 guard",
-      "sha256_zip": "4a8472b2c9b5dfdad663265a7a232177e0320dc52d5cdf2882c3e6f4f84712cb",
-      "sha256_enc": "a1df1ed6b2aa1c46d93f8fa57919e8c6a34b1019b7ed337b440f48ab3fe9c8dc",
-      "stack": [
-        "HTML5 Canvas 2D",
-        "ES Modules",
-        "WebAudio Synth",
-        "CrazyGames SDK v3",
-        "Telegram WebApp"
-      ],
-      "highlights": [
-        "18 roguelite modules, 2 weapon evolutions, 6 enemy classes & 3 telegraphed bosses",
-        "6 persistent Hangar meta-upgrades + Daily Missions + Endless Overdrive",
-        "Pre-wired CrazyGames v3 + Telegram Mini App + Adsgram USDT ad bridge",
-        "Full commercial reskin & deployment license included (<100 KB build)"
-      ],
-      "cipher": "AES-256-GCM"
-    },
-    {
-      "sku": "cosmic-drop-physics-merge-starter-kit",
-      "title": "Cosmic Drop: Orbital Merge — HTML5 2D Physics Puzzle Starter Kit",
-      "tagline": "Suika-style 60fps 6-substep rigid-body merge puzzle engineered for Telegram Mini Apps (Adsgram USDT), CrazyGames & itch.io.",
-      "category": "Game Dev",
-      "badge": "New · Playable Demo",
-      "featured": true,
-      "price_usd": 19,
-      "price_micro_usdc": 19000000,
-      "filename": "cosmic_merge_starter_kit_commercial_v1.zip",
-      "vault_path": "vault/cosmic-drop-physics-merge-starter-kit.zip.enc",
-      "zip_bytes": 47650,
-      "enc_bytes": 47666,
-      "uncompressed_bytes": 163666,
-      "uncompressed_kb": 159.8,
-      "file_count": 12,
-      "files": [
-        {
-          "path": "LICENSE_COMMERCIAL.txt",
-          "size_bytes": 1194
-        },
-        {
-          "path": "README.md",
-          "size_bytes": 3457
-        },
-        {
-          "path": "index.html",
-          "size_bytes": 24455
-        },
-        {
-          "path": "package.json",
-          "size_bytes": 399
-        },
-        {
-          "path": "package_builds.py",
-          "size_bytes": 5983
-        },
-        {
-          "path": "src/audio.js",
-          "size_bytes": 10137
-        },
-        {
-          "path": "src/main.js",
-          "size_bytes": 21739
-        },
-        {
-          "path": "src/orbs.js",
-          "size_bytes": 8605
-        },
-        {
-          "path": "src/physics.js",
-          "size_bytes": 36202
-        },
-        {
-          "path": "src/renderer.js",
-          "size_bytes": 25251
-        },
-        {
-          "path": "src/sdk-bridge.js",
-          "size_bytes": 11917
-        },
-        {
-          "path": "tests/sim_verify.mjs",
-          "size_bytes": 14327
-        }
-      ],
-      "preview_file": "README.md",
-      "preview_snippet": "# Cosmic Drop: Orbital Merge — Commercial HTML5 Game & Starter Kit\n\nA lightweight (<60 KB), zero-dependency, 60fps HTML5 Canvas 2D physics drop-and-merge cosmic puzzle engineered for **CrazyGames (SDK v3)**, **Telegram Mini Apps\n\n## Highlights\n\n- **2-Second Visual Comprehension**: Zero tutorial wall, glossy 3D radial-shaded planets with animated expressive faces, elastic squash-and-stretch, dotted drop\n- **11 Cosmic Evolution Tiers**: *Stardust Berry → Lunar Pearl → Ember Mars → Jade Comet → Aqua Neptune → Golden Saturn → Amethyst Nebula → Crimson Nova → Prism\n- **Deterministic Sub-Stepped 2D Circle Physics (`src/physics.js`)**: 6 substeps per `1/60s` tick with Baumgarte positional correction, angular rolling torque,\n- **3 Tactical Power-Ups**:\n  1. **Gravity Shake** — upward swirl impulse to trigger surprise chain combos.\n  2. **Laser Zap** — instantly removes Tier 0–1 clutter orbs.\n  3. **Emergency Clear / Continue** — clears top 35% of the container to keep high-score runs alive.\n- **Retention-Safe Monetization (`src/sdk-bridge.js`)**:\n  - Strict Retention Guard (`score >= 400` or `merges >= 12`) before offering rewarded refills or midgame ads.\n  - Full CrazyGames SDK v3 compliance (`await init()` → `loadingStart` → `loadProfile` → `loadingStop`, strict `sdkMuted` priority without overwriting cloud sav\n  - Pure WebAudio procedural marimba/chime SFX & toggleable cozy cosmic synth loop (`src/audio.js`).\n  - Unlockable visual themes (*Deep Nebula*, *Sakura Dawn*, *Cyber Prism*, *Solar Crown*) and deterministic Daily High-Score Challenge seed.\n\n## Project Structure\n\n```text\ncosmic-merge-game/\n├── index.html              # Responsive 9:16 mobile & 16:9 desktop shell + SDK slot\n├── src/",
-      "sha256_zip": "43b8427fd80737a667541428165baf4266f73635da6ab3fac77cb4b9c04c5d83",
-      "sha256_enc": "1f1b53113b552dc99416c358a1e8eb19e2b883fa0dfd34539b47d5ef45bdfc6d",
-      "stack": [
-        "HTML5 Canvas 2D",
-        "2D Rigid-Body Physics",
-        "WebAudio Marimba",
-        "CrazyGames SDK v3",
-        "Telegram TMA"
-      ],
-      "highlights": [
-        "Zero-dependency deterministic 6-substep circle physics with Baumgarte stability",
-        "11 glossy shaded planetary tiers, animated faces, squash-and-stretch & 4 themes",
-        "Gravity Shake, Laser Zap & Emergency Continue tactical power-ups + Daily Seed",
-        "Pre-wired CrazyGames v3 + Telegram Mini App Adsgram USDT bridge (<50 KB build)"
-      ],
-      "cipher": "AES-256-GCM"
-    },
     {
       "sku": "agentic-x402-saas-boilerplate",
       "title": "Zero-Deposit Agentic Commerce: x402 API Micro-SaaS Boilerplate",
@@ -344,7 +151,7 @@
       "preview_file": "agentic_x402_saas_boilerplate_2026/01_README_BLUEPRINT.md",
       "preview_snippet": "# Zero-Deposit Agentic Commerce: x402 API Micro-SaaS Blueprint\n\nThis blueprint describes how to build a pay-per-request HTTP API that AI agents can discover, understand, and pay for without an account, an API key, or a prepa\n\nThe design is a single TypeScript service backed by Postgres. Repository layout, schema, source, jobs, tests, and deployment files are all included below.\n\n---\n\n## 1. What you get\n\n| Capability | Where it lives | What the agent sees |\n|---|---|---|\n| Discovery index | `GET /.well-known/ai-catalog.json` | One JSON document linking to every other machine-readable resource, with prices |\n| LLM-readable docs | `GET /llms.txt`, `GET /llms-full.txt` | Markdown per the llmstxt.org convention |\n| API contract | `GET /openapi.json` | OpenAPI 3.1 with an `x-x402` extension on every paid operation |\n| Payment | HTTP `402` challenge, `X-PAYMENT` request header | Standard x402 v1 `exact` scheme on Base USDC |\n| Proof of payment | `X-PAYMENT-RESPONSE`, `X-Receipt-Id`, `X-Receipt-JWS` headers, `GET /v1/receipts/{id}` | Base transaction hash plus an EdDSA-signed receipt\n| Idempotent retries | Postgres ledger keyed on the EIP-3009 nonce | Retrying with the same `X-PAYMENT` returns the stored response and never double-charges |\n| Reconciliation | `npm run reconcile` (cron) | Resolves interrupted settlements from chain state and audits every settled transaction |\n\n\"Zero-deposit\" applies to both sides of the transaction:\n\n- **Buyer (agent):** needs USDC in a Base wallet and nothing else. There is no signup, API key, or prepaid credit. The agent signs an EIP-3009 `transferWithAuth\n- **Seller (you):** the server never holds a wallet private key. USDC moves directly from the payer to your `PAY_TO_ADDRESS`. The only secrets on the server are",
       "sha256_zip": "cc0534284688583d858c73795c7311aba25bb5030cae4afc625a93c778fbfb51",
-      "sha256_enc": "eca2ccd4147f28c4ab6b8bce15938092a74bcaff2c6084772a7d31c77d125e99",
+      "sha256_enc": "f7d4eab5e243cd6a762d98a4d35b85f2eda12df6546d82035df98dbb737885b3",
       "stack": [
         "FastAPI",
         "x402 Protocol",
@@ -397,7 +204,7 @@
       "preview_file": "ai_coding_agent_eval_and_SWE_harness_2026/01_README_SWE_EVAL_HARNESS.md",
       "preview_snippet": "# SWE Eval Harness\n\nDeterministic SWE-bench-style patch evaluation with multi-model pass@k, Bradley-Terry Elo ratings, adversarial cross-critique debate, and cost/latency Pareto an\n\nThe harness has one rule: **ground truth comes only from executing tests in a pinned container**. Models generate patches. Judges and critics shape patches. Nei\n\n---\n\n## 1. Pipeline Overview\n\n```\ntasks.jsonl ──► generate ──► patches/ ──► evaluate ──► results.parquet\n                  │  ▲                       │\n                  ▼  │                       ▼\n               debate loop            pass@k · BT/Elo · Pareto\n```\n\n| Stage      | Input                          | Output                                | Deterministic? |\n|------------|--------------------------------|---------------------------------------|----------------|\n| `generate` | task, model, sample index      | unified diff + trajectory + usage     | Cached by key  |\n| `debate`   | round-0 patch, critic pool     | revised patch per round + critiques   | Cached by key  |\n| `evaluate` | diff, task image digest        | per-test status, resolved flag        | Yes            |\n| `analyze`  | results table                  | metrics, CIs, ratings, frontier       | Yes (seeded)   |\n\n## 2. Layout",
       "sha256_zip": "613197deae50a92f37bc0933632099c8efb24038c1de1a28e361afa5d144802b",
-      "sha256_enc": "d05914773ac0fb74a4e721bc15dd19cefcc853fce6c8cffe9d00c926417e3127",
+      "sha256_enc": "6b809dc7e9d01c74d0fd2c76a28696a5b0308c532f714a497081bc74ceffe914",
       "stack": [
         "Python",
         "Docker",
@@ -458,7 +265,7 @@
       "preview_file": "director_prompts_and_system_specs_bible_2026/01_README_INDEX.md",
       "preview_snippet": "# 500 Production AI Engineering System Prompts & 5-Layer Visual Director Bible\n\n**Master Index and Methodology Guide** · Pack version 1.0.0\n\nThis pack contains 500 system prompts for software engineering and visual generation work. It also defines the three methods behind them:\n\n1. **Deterministic Structured Prompting (DSP).** A fixed prompt anatomy with an explicit output contract, so the same kind of input produces the same kind of ou\n2. **Adversarial Dual-Model Debate (ADMD).** A protocol where one model proposes, a second model attacks, and the proposer must fix or rebut each finding.\n3. **The 5-Layer Visual Director Spec (VDS).** A layered specification for image and video prompts that compiles to Midjourney, Stable Diffusion XL, Flux, GPT-I\n\nRead Sections 1 through 3 once. After that, you only need the Index (Section 4) and the prompt files.\n\n---\n\n## Table of Contents\n\n- [0. Quick Start](#0-quick-start)\n- [1. Pack Layout](#1-pack-layout)\n- [2. How to Read a Prompt Card](#2-how-to-read-a-prompt-card)\n- [3. Choosing a Method](#3-choosing-a-method)\n- [4. Master Prompt Index (P001–P500)](#4-master-prompt-index-p001p500)\n- [5. Method 1: Deterministic Structured Prompting](#5-method-1-deterministic-structured-prompting)\n- [6. Method 2: Adversarial Dual-Model Debate](#6-method-2-adversarial-dual-model-debate)\n- [7. Method 3: The 5-Layer Visual Director Spec](#7-method-3-the-5-layer-visual-director-spec)\n- [8. Reference Runner: `dsp_runner.py`](#8-reference-runner-dsp_runnerpy)",
       "sha256_zip": "22327894b56a47bfe42f776e1bcc3b17410e07d49a1c24b58d3e674de0d0c5be",
-      "sha256_enc": "c4d5235aaaeda0294f9036653bf518926cd83a3c7242ae6c9326270ce5886ad3",
+      "sha256_enc": "08c29a2316bedf68e1209c2bd7a13903ddf57f6f91e504cd5d48969aac77c030",
       "stack": [
         "System Specs",
         "DSP Method",
@@ -527,7 +334,7 @@
       "preview_file": "mcp_autonomous_agent_starter_kit_2026/01_README_ARCHITECTURE.md",
       "preview_snippet": "# Production MCP Server Kit: Architecture and Build Guide\n\nThis guide covers how to design, build, test, deploy, and charge for Model Context Protocol (MCP) servers in Python and TypeScript. It includes working referenc\n\n**Contents**\n\n1. [Versions this guide targets](#1-versions-this-guide-targets)\n2. [How MCP works](#2-how-mcp-works)\n3. [Choosing a transport](#3-choosing-a-transport)\n4. [Reference architecture](#4-reference-architecture)\n5. [Python reference server](#5-python-reference-server)\n6. [TypeScript reference server](#6-typescript-reference-server)\n7. [Designing tools that models use correctly](#7-designing-tools-that-models-use-correctly)\n8. [Security](#8-security)\n9. [Authorization](#9-authorization)\n10. [Testing](#10-testing)\n11. [Observability](#11-observability)\n12. [Deployment](#12-deployment)\n13. [Monetization](#13-monetization)\n14. [Production readiness checklist](#14-production-readiness-checklist)\n15. [Troubleshooting](#15-troubleshooting)\n\n---\n\n## 1. Versions this guide targets",
       "sha256_zip": "8fbba300fdc878f11eef4401ea4dd789b9b16187082af8dd2a340750fa51e51c",
-      "sha256_enc": "d0363e75c52d848c2268109582c074e3f932bf36457016be313411dab5e7dea2",
+      "sha256_enc": "820696a91172a13dc3635ff31dcbfd1855aea318ddc248bf3557893f2b36b73a",
       "stack": [
         "Python",
         "TypeScript",
@@ -580,7 +387,7 @@
       "preview_file": "nextjs15_fastapi_stripe_saas_starter_2026/01_README_ARCHITECTURE_AND_DEPLOY.md",
       "preview_snippet": "# Architecture & Deployment\n\nMulti-tenant SaaS API: TypeScript (Node 22, Fastify), PostgreSQL 16, Redis 7, Stripe Billing. Deployable to Fly.io or Railway from a single Docker image.\n\n---\n\n## 1. System Overview\n\n```\n                  ┌────────────────────────────────────────────┐\n Clients ──HTTPS─▶│  web (Fastify, N instances, stateless)     │\n (API key / JWT)  │   ├─ authn: API key (prefix + HMAC) / JWT  │\n                  │   ├─ rate limit: Redis token bucket        │\n Stripe ──HTTPS──▶│   ├─ /webhooks/stripe: verify → persist    │\n                  │   └─ tenant context → SET LOCAL app.tenant │\n                  └───────────────┬───────────────┬────────────┘\n                                  │               │\n                          ┌───────▼──────┐  ┌─────▼─────┐\n                          │ PostgreSQL   │  │  Redis    │\n                          │ (RLS, queue) │  │ (buckets, │\n                          └───────▲──────┘  │  caches)  │\n                                  │         └─────▲─────┘\n                  ┌───────────────┴───────────────┴────────────┐\n                  │  worker (1..N instances)                   │\n                  │   ├─ Stripe event processor (SKIP LOCKED)  │",
       "sha256_zip": "78f226642f8b6111c8bc20d5ddaff0a6c9c6963d56073664ae266391205aaf92",
-      "sha256_enc": "72496dcb8a6995b5f972a9a3eba533ee4ce8bda3f98c6db06dd3c67643fa76a3",
+      "sha256_enc": "cd785bc4a6146d102b658d57bda6f6e052056f8654653bd5233e342671c11a2e",
       "stack": [
         "Next.js 15",
         "FastAPI",
@@ -633,7 +440,7 @@
       "preview_file": "python_async_playwright_stealth_data_pipelines_2026/01_README_COMPLIANT_ETL_GUIDE.md",
       "preview_snippet": "# Compliant ETL Pipeline: Architecture and Operations Guide\n\nThis guide covers the design and day-to-day operation of an asynchronous ETL pipeline that fetches web content over HTTP or through a headless browser. The pipe\n\nReaders should already know Python `asyncio`, HTTP semantics, and SQL basics.\n\n---\n\n## 1. Scope\n\n**In scope**\n\n- Polite, robots.txt-compliant fetching with per-host rate limits.\n- Plain HTTP fetching (`httpx`) and JavaScript rendering (Playwright).\n- Conditional requests using `ETag` / `If-None-Match` and `Last-Modified` / `If-Modified-Since`.\n- A dead-letter queue (DLQ) with retry classification and replay.\n- Schema drift detection on extracted records.\n- Export to SQLite (system of record), CSV, and JSONL.\n\n**Out of scope**\n\n- Authentication bypass, CAPTCHA solving, proxy rotation for evasion, or fingerprint spoofing. The pipeline does not include them and should not be extended to\n- Distributed scheduling across machines. The design runs on one host. Section 12 lists what changes at larger scale.\n\n**Compliance note.** robots.txt expresses the site operator's crawling preferences. It does not grant permission. Before adding a source, check its terms of ser",
       "sha256_zip": "53dc4dd69bb1d1bc72bf1a878ef58c376a6c21857afcb3600ce4dfd005674359",
-      "sha256_enc": "27c5a1cd6c77fdbc5ab02a0b7b1921cf88ae60397d41612c3adbef25a721077c",
+      "sha256_enc": "5de404fbe03acb253e8b10e263cf4386aba4052507bdaca87005fa1df93e8e1e",
       "stack": [
         "Python asyncio",
         "httpx",
@@ -698,7 +505,7 @@
       "preview_file": "quant_crypto_microstructure_backtester_2026/01_README_QUANT_FRAMEWORK.md",
       "preview_snippet": "# Quantitative Crypto Funding-Rate & Microstructure Backtesting Suite\n\n**File:** `01_README_QUANT_FRAMEWORK.md`\n**Audience:** quantitative developers and researchers who backtest perpetual-futures funding strategies.\n**Requirements:** Python 3.10+, `numpy>=1.24`, `pandas>=2.0`, `requests>=2.31`, `pytest>=7` (tests only).\n\nThis document is self-contained. It covers the conventions, the mathematics, and the backtest rules, and it ships a complete reference implementation in [Sectio\n\n> This toolkit is for research and education. Backtest results do not predict live performance. Exchange fee schedules, funding formulas, and API limits change,\n\n---\n\n## Table of Contents\n\n1. [Quickstart](#1-quickstart)\n2. [Conventions and Data Model](#2-conventions-and-data-model)\n3. [Perpetual Funding Mechanics](#3-perpetual-funding-mechanics)\n4. [The Delta-Neutral Funding Carry Strategy](#4-the-delta-neutral-funding-carry-strategy)\n5. [Return and Annualization Math](#5-return-and-annualization-math)\n6. [Risk-Adjusted Performance Metrics](#6-ri[REDACTED_KEY])\n7. [Kelly Criterion and Position Sizing](#7-kelly-criterion-and-position-sizing)\n8. [Transaction Cost Modeling](#8-transaction-cost-modeling)\n9. [Margin and Liquidation](#9-margin-and-liquidation)\n10. [Microstructure Measures](#10-microstructure-measures)\n11. [Backtest Integrity Checklist](#11-backtest-integrity-checklist)",
       "sha256_zip": "cb3f2183011374d1ed125bd5c0d49628638d7e6543e6cd1bed286134c6fbfb3b",
-      "sha256_enc": "f2e22cdbfaf801f8a7c110b4de7df778fc921d10947a5ce651f6fa55ce7a822f",
+      "sha256_enc": "58d4187af9b2aecc2041f223a689b29a13964d29fdbd5c4448b2474aa952cb68",
       "stack": [
         "Python",
         "NumPy",
@@ -747,7 +554,7 @@
       "preview_file": "rust_tokio_high_frequency_networking_templates_2026/01_README_LOW_LATENCY_RUST.md",
       "preview_snippet": "# Low-Latency Rust Orderbook Sync: Engineering Manual\n\nThis repository is a single Cargo project that maintains a local L2 orderbook from an exchange WebSocket depth-diff feed. It covers:\n\n- **Sequence-gap detection and recovery:** on a gap, the engine buffers diffs, requests a snapshot, and replays the buffered diffs on top of it.\n- **A bounded single-producer/single-consumer (SPSC) lock-free ring** between the IO thread and the book thread.\n- **Fixed-point decimal math:** no floats anywhere on the price or quantity path.\n- **Allocation-free hot path:** parse → ring → book apply allocates nothing after startup. An integration test with a counting global allocator enforces this.\n- **Tail-latency measurement:** an in-process log-linear histogram, plus a profiling workflow for Linux and macOS.\n\nThe wire format follows Binance spot `depthUpdate` (`U` = first update id, `u` = final update id). Other venues need a different parser and possibly a different\n\n---\n\n## 1. Architecture\n\n```\n            IO thread (core A)                          Book thread (core B)\n ┌────────────────────────────────────┐        ┌──────────────────────────────────┐\n │ WebSocket / simulator              │        │ SyncEngine                       │\n │   frame bytes ──► parse_depth_update│  SPSC  │   state: Buffering | Live{last} │\n │   (fixed-point, no alloc)          │──Msg──►│   OrderBook (sorted arrays)      │\n │ snapshot fetch ──► SnapBegin/Levels│  ring  │   latency Histogram              │\n │                    /SnapEnd chunks │        │                                  │\n │        ▲                           │        │                                  │",
       "sha256_zip": "11601d50d5fe329c12aa2f35a97a1c889a5e9fcb0a4c13171d0bd9e00ca8f728",
-      "sha256_enc": "1e15366d43d5965e15f74e86969e31940c2c848da3a88edfc2cf15596d2ef212",
+      "sha256_enc": "f6b164489450509d98807d7e451f28436af22a99814193e6f12adaeb285daa18",
       "stack": [
         "Rust",
         "Tokio",
@@ -804,7 +611,7 @@
       "preview_file": "solana_anchor_rust_security_and_mev_kit_2026/01_README_SOLANA_SECURITY_HANDBOOK.md",
       "preview_snippet": "# Solana Smart Contract Security & On-Chain Forensics Handbook (2026)\n\n**File:** `01_README_SOLANA_SECURITY_HANDBOOK.md`\n**Audience:** auditors, protocol engineers, incident responders, detection engineers\n**Frameworks:** Anchor 0.31+/0.32, Pinocchio 0.9 (0.10 renames `AccountInfo` → `AccountView` and `Pubkey` → `Address`; the logic is unchanged), SPL Token-2022\n**Scope:** defensive analysis. Every vulnerable example is paired with a fix, an audit heuristic, and an on-chain signature for forensics and detection.\n\n> **Version note.** Runtime limits (CU caps, CPI depth, block limits) and feature-gated programs (ZK ElGamal Proof, Loader v4) change through SIMDs. Values here\n\n---\n\n## Table of Contents\n\n0. [Runtime trust model primer](#0-runtime-trust-model-primer)\n1. [Account reloading after CPI](#1-account-reloading-after-cpi)\n2. [PDA bump canonicalization and seed design](#2-pda-bump-canonicalization-and-seed-design)\n3. [`remaining_accounts` spoofing and duplicate accounts](#3-remaining_accounts-spoofing-and-duplicate-accounts)\n4. [Token-2022 traps](#4-token-2022-traps)\n5. [Address lookup table poisoning](#5-address-lookup-table-poisoning)\n6. [Compute-budget griefing](#6-compute-budget-griefing)\n7. [On-chain forensics playbook](#7-on-chain-forensics-playbook)\n8. [Detection engineering](#8-detection-engineering)\n9. [Test harnesses](#9-test-harnesses)\n10. [Audit checklist](#10-audit-checklist)\n11. [Reference program IDs](#11-reference-program-ids)",
       "sha256_zip": "f22c0f8ec9275ff5217aa8f87bf51a5e50bcbb0db39d9dcdc22b646975ffe9ba",
-      "sha256_enc": "09bc2eb4dc5c8911a30c4846982381d9f127853ec7330379525d68d1816d445a",
+      "sha256_enc": "5e0357a568a697f275a935034b6b3a7d8e62923f863a63adc22d11d5c43c93d3",
       "stack": [
         "Rust",
         "Solana Anchor",
@@ -873,7 +680,7 @@
       "preview_file": "solidity_foundry_audit_suite_2026/01_README_AND_QUICKSTART.md",
       "preview_snippet": "# DeFi & Solidity Smart Contract Security Audit Bible + Foundry PoC Templates\n\n## 🎯 Product Overview\n\n**Version:** 2026 Edition\n**Product Type:** Professional Security Research & Education Toolkit\n**Price Point:** $39 USD\n**Target Audience:** Smart Contract Auditors, Security Researchers, DeFi Developers, Blockchain Security Engineers\n\nThis comprehensive security research toolkit provides battle-tested methodologies, real-world vulnerability patterns, and executable proof-of-concept templates\n\n---\n\n## 📦 What's Inside\n\n### 1. **Security Audit Bible (Complete Written Guide)**\n- **300+ pages** of exhaustive smart contract security content\n- **78 vulnerability patterns** with real-world CVE/GHSA case studies\n- **Complete audit methodology** from reconnaissance to report delivery\n- **Gas optimization security implications** analysis\n- **DeFi-specific attack vectors** (flash loans, oracle manipulation, MEV, reentrancy)\n- **Compliance frameworks** mapped to security controls (SOC2, ISO27001)\n- **Incident response playbooks** for exploited contracts\n\n### 2. **Foundry PoC Template Suite (80+ Executable Tests)**",
       "sha256_zip": "e34311a425d721ae8439d71e53a8cc96853e70a8c6c77b17f45be6bdf90cbd54",
-      "sha256_enc": "493ec8654980784c0096bca9fc13de25dbbbe87b463b96c4fa01fccdaa54fd7b",
+      "sha256_enc": "09f9990061cb2248fc43fc7880c4f5f2f00369ad24323f3b859959e8cb77d986",
       "stack": [
         "Solidity",
         "Foundry",
